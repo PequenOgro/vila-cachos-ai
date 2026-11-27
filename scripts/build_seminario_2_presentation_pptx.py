@@ -424,9 +424,9 @@ def create_presentation():
         ("Burke (2010)", "Knowledge-Based Systems (CRC Press)", "Taxonomia de 7 híbridos e imunidade ao cold start", "Matriz de restrições clínicas dos 27 cosméticos"),
         ("Kaufman (1990)", "Finding Groups in Data (Wiley)", "Agrupamento particional e métrica Silhouette", "Validação formal do RNF-12 (Silhouette 0,448 com k=4)"),
         ("Walker (1997)", "Andre Talks Hair (Cosmetologia)", "Taxonomia universal de curvaturas 1A a 4C", "Ground truth categórico para o modelo de visão"),
-        ("Haloho (2026)", "3-Stage Hybrid Model (Springer)", "Recomendação cosmética clínica multiestágio", "Módulo de Explicabilidade (XAI) e ranking vetorial"),
-        ("Meishvili (2024)", "Hairmony (arXiv:2410.11528)", "Fairness em curvatura com dados sintéticos", "Data Augmentation para eliminar viés em crespos (Tipo 4)"),
-        ("He et al. (2024)", "PERM (arXiv:2407.19451)", "Decomposição de geometria global e frizz local", "Desacoplamento da predição de curvatura e frizz via YOLO")
+        ("Haloho & Liao (2026)", "Three-Stage Hybrid (Springer)", "Recomendação cosmética/skincare em 3 estágios", "Análogo para Explicabilidade (XAI) e rotinas seguras"),
+        ("Meishvili et al. (2024)", "Hairmony (arXiv:2410.11528)", "Fairness-aware hairstyle classification", "Data Augmentation para eliminar viés em crespos (Tipo 4)"),
+        ("He et al. (2024)", "PERM (arXiv:2407.19451)", "Representação paramétrica 3D multiestilo", "Desacoplamento entre curvatura global e frizz local via YOLO")
     ]
 
     for r_idx, row in enumerate(works_data):
@@ -677,7 +677,7 @@ def create_presentation():
         "• AGGARWAL, C. C. Recommender Systems. Springer, 2016.\n"
         "• BURKE, R. Knowledge-Based Systems. CRC Press, 2010.\n"
         "• KAUFMAN, L.; ROUSSEEUW, P. Finding Groups. Wiley, 1990.\n"
-        "• HALOHO, J.; LIAO, Y. 3-Stage Model. Springer, 2026.\n"
+        "• HALOHO, D. N.; LIAO, Y.-C. 3-Stage Hybrid. Springer, 2026.\n"
         "• MEISHVILI, G. et al. Hairmony. arXiv, 2024.\n"
         "• WALKER, A. Andre Talks Hair. Simon & Schuster, 1997.\n\n"
         "✍️ Ficha de Aceite de Orientação (Anexo 1):\n"

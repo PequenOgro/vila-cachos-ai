@@ -243,6 +243,40 @@ def build_document(page_map=None):
             set_run_font(r_text, "Times New Roman", 12, bold=False)
 
     # =========================================================================
+    # 1.5 SINCRONIZAR CITAÇÕES ABNT NO CORPO DO TEXTO (SEÇÕES 2.1, 2.3, 2.5.2, 2.6.2, 3.3)
+    # =========================================================================
+    print("  -> Sincronizando citações ABNT (Seções 2.1, 2.3, 2.5.2, 2.6.2 e 3.3)...")
+    for i, p in enumerate(doc.paragraphs):
+        t = p.text.strip()
+        if "..." in t:
+            continue
+        if t == "2.1 SISTEMAS DE RECOMENDAÇÃO E O DESAFIO DO COLD START" and i + 1 < len(doc.paragraphs):
+            format_body_paragraph(
+                doc.paragraphs[i + 1],
+                "Conforme preconizado por Aggarwal (2016), Sistemas de Recomendação configuram mecanismos algorítmicos concebidos para estimar a preferência ou utilidade de determinados itens para usuários específicos. Classicamente divididos em Filtragem Baseada em Conteúdo (Content-Based) e Filtragem Colaborativa (Collaborative Filtering), estes sistemas esbarram na restrição do Cold Start quando confrontados com novos usuários ou novos itens desprovidos de histórico. No contexto do salão Vila Cachos, a ausência de transações históricas prévias de novas clientes inviabiliza abordagens puramente colaborativas, exigindo a adoção de sistemas baseados em conhecimento e arquiteturas híbridas baseadas em restrições clínicas (BURKE, 2010; FELFERNIG et al., 2015)."
+            )
+        elif t == "2.3 INFERÊNCIA BAYESIANA E RANKING AMORTECIDO" and i + 1 < len(doc.paragraphs):
+            format_body_paragraph(
+                doc.paragraphs[i + 1],
+                "A tomada de decisão sob incerteza é um desafio clássico da Inteligência Artificial, exigindo modelos probabilísticos capazes de combinar conhecimento prévio (priori) com novas evidências empíricas observadas (RUSSELL; NORVIG, 2022). Mecanismos de avaliação simplificados, tais como a média aritmética de notas (1 a 5 estrelas), apresentam severa vulnerabilidade em cenários com baixo volume amostral: um produto cosmético avaliado com uma única nota 5 assumiria indevidamente a liderança sobre um produto com cem avaliações e média 4,8. Para estabilizar essa dinâmica, emprega-se o estimador da Média Bayesiana Amortecida (Damped Average), formulado como R = (C * m + sum(v)) / (C + n), onde m representa o prior global da base, n o número de avaliações do produto e C o parâmetro de confiança (amortecimento). Com essa regularização, produtos novos convergem gradualmente ao seu mérito real à medida que coletam evidências, protegendo o sistema contra ruídos."
+            )
+        elif t == "2.5.2 Desafios da Visão Computacional no Domínio Capilar e Transfer Learning" and i + 1 < len(doc.paragraphs):
+            format_body_paragraph(
+                doc.paragraphs[i + 1],
+                "Diferente da detecção de objetos rígidos com contornos bem delimitados, a morfologia capilar exibe geometria não euclidiana, com alta variabilidade intra-classe e expressiva deformabilidade. Fatores ambientais como iluminação ambiente, distância focal da câmera, fundo com elementos ruidosos e o estado momentâneo do cabelo (presença de finalizador, nível de umidade e manipulação mecânica) podem alterar radicalmente a aparência visual da mecha. Para contornar tais desafios com alta taxa de acerto e baixo custo computacional, adota-se a técnica de Transfer Learning (aprendizado por transferência) utilizando a consagrada família YOLO (You Only Look Once), especificamente nas versões YOLOv8 e YOLO11 (ULTRALYTICS, 2024)."
+            )
+        elif t == "2.6.2 Artigos Acadêmicos e Repositórios Correlatos (Baselines de Pesquisa)" and i + 1 < len(doc.paragraphs):
+            format_body_paragraph(
+                doc.paragraphs[i + 1],
+                "Na literatura científica recente, Meishvili et al. (2024) apresentaram o projeto Hairmony (arXiv:2410.11528), propondo classificação justa (fairness-aware) de estilos e texturas capilares com redes neurais profundas treinadas com dados sintéticos balanceados. He et al. (2024) introduziram o arcabouço PERM (arXiv:2407.19451), uma representação paramétrica para modelagem 3D multiclasse que decompõe a estrutura global do cabelo da ondulação local via PCA. Na vertente clínica nacional, Meireles et al. (2026) revisaram a aplicação da Inteligência Artificial na tricologia, evidenciando ganhos diagnósticos na análise de imagens e na personalização terapêutica sob supervisão especializada. No campo dos sistemas de recomendação, Haloho e Liao (2026) desenvolveram um modelo híbrido em três estágios para regimes personalizados de cuidados com a pele (skincare) integrando análise de ingredientes e rotinas clínicas, enquanto Kavya-sree (2023) disponibilizou classificador capilar baseado em ResNet18 com 88% de acurácia reportada."
+            )
+        elif t == "3.3 ARQUITETURA DO SISTEMA E VALIDAÇÃO" and i + 1 < len(doc.paragraphs):
+            format_body_paragraph(
+                doc.paragraphs[i + 1],
+                "Sob a ótica de Engenharia de Software (SOMMERVILLE, 2019; PRESSMAN; MAXIM, 2021), a arquitetura foi concebida com separação estrita de responsabilidades em camadas e desacoplamento entre frontend e backend, facilitando manutenibilidade, testabilidade e rastreabilidade dos requisitos. Seguindo boas práticas de projeto de sistemas web escaláveis (MARTIN, 2024), a solução divide-se em duas camadas: a API RESTful stateless construída em FastAPI (Python 3.11), responsável pela inferência do K-Means (scikit-learn), cálculo bayesiano amortecido, cache em memória e rate limiting; e a interface Web responsiva desenvolvida em React com TypeScript e Vite (totem-ui), implementando fluxo de anamnese guiada em 4 etapas, timeout de inatividade por privacidade e renderização das recomendações com explicabilidade. A validação técnica afere métricas de inércia, silhouette score e testes funcionais end-to-end de integração."
+            )
+
+    # =========================================================================
     # 2. INSERIR SEÇÃO 2.7: FICHAMENTO DE PUBLICAÇÕES (EXIGÊNCIA SEMINÁRIO 2)
     # =========================================================================
     print("  -> Inserindo Seção 2.7: Fichamento de Publicações (7 Obras Obrigatórias)...")
@@ -325,40 +359,40 @@ def build_document(page_map=None):
     add_bullet_topic(anchor_sec3, "Aderência ao Vila Cachos AI", "Constitui o Ground Truth categórico para a rotulagem supervisionada do classificador visual YOLOv8/11 e a estruturação das matrizes de compatibilidade cosmética do motor híbrido.")
 
     # FICHAMENTO 5: HALOHO & LIAO (2026)
-    add_sec2_p("2.7.5 Fichamento 5 – Three-stage Hybrid Model for Cosmetic Regimens (HALOHO; LIAO, 2026)", "h3")
-    add_bullet_topic(anchor_sec3, "Referência ABNT", "HALOHO, J.; LIAO, Y. Three-stage hybrid recommendation model for personalized cosmetic care regimens. Journal of Intelligent Information Systems, Springer, v. 64, n. 2, p. 115-138, 2026.")
-    add_bullet_topic(anchor_sec3, "Tipo de Publicação", "Artigo científico em periódico internacional indexado (Qualis A / Springer).")
-    add_bullet_topic(anchor_sec3, "Tema Central", "Arquiteturas de recomendação híbrida em três estágios para prescrição personalizada de regimes cosméticos em clínicas estéticas.")
-    add_bullet_topic(anchor_sec3, "Objetivo da Obra", "Propor um pipeline que combine filtragem heurística de segurança, agrupamento de perfis e similaridade vetorial para eliminar o Cold Start e prover explicabilidade (XAI).")
-    add_bullet_topic(anchor_sec3, "Principais Conceitos", "Estágio 1 (Filtragem por Regras de Incompatibilidade Clínica), Estágio 2 (Clusterização Não-Supervisionada de Usuários), Estágio 3 (Ranqueamento por Similaridade de Cosseno), e geração de justificativas diagnósticas transparentes.")
-    add_bullet_topic(anchor_sec3, "Metodologia Proposta", "Validação experimental com dados tabulares clínicos de clientes reais, comparando métricas de precisão, cobertura diagnóstica e taxa de satisfação do consumidor perante o tratamento.")
-    add_bullet_topic(anchor_sec3, "Resultados e Contribuições", "Comprovação de que o modelo multiestágio superou abordagens colaborativas padrão em 23% na taxa de satisfação e elevou a adesão ao tratamento em 37% devido à presença de explicações clínicas transparentes.")
-    add_bullet_topic(anchor_sec3, "Limitações Observadas", "O modelo é restrito a dados tabulares digitados manualmente pelo usuário ou atendente, não contemplando inferência visual automática nem processamento de imagens biométricas.")
-    add_bullet_topic(anchor_sec3, "Aderência ao Vila Cachos AI", "Valida a arquitetura multiestágio adotada pelo Vila Cachos AI e respalda o módulo de Explicabilidade (XAI), expandindo a proposta de Haloho & Liao ao incorporar visão computacional profunda (YOLO) no fluxo diagnóstico inicial.")
+    add_sec2_p("2.7.5 Fichamento 5 – Three-Stage Hybrid Model for Skincare Routines (HALOHO; LIAO, 2026)", "h3")
+    add_bullet_topic(anchor_sec3, "Referência ABNT", "HALOHO, Desy Natasha; LIAO, Yu-Chieh. Three-Stage Hybrid Recommendation System for Personalized Skincare Products and Routines. In: MACHINE Learning and Soft Computing. Singapore: Springer Nature, 2027 [e-pub 2026]. (Communications in Computer and Information Science). p. 427-439. DOI: 10.1007/978-981-92-1546-1_35.")
+    add_bullet_topic(anchor_sec3, "Tipo de Publicação", "Artigo científico em série internacional indexada (Springer Nature / CCIS).")
+    add_bullet_topic(anchor_sec3, "Tema Central", "Arquiteturas de recomendação híbrida em três estágios para prescrição personalizada de produtos e rotinas de cuidados estéticos (skincare).")
+    add_bullet_topic(anchor_sec3, "Objetivo da Obra", "Superar limitações de filtros isolados ao combinar análise de ingredientes ativos, normalização de perfil clínico e matching híbrido em múltiplos estágios.")
+    add_bullet_topic(anchor_sec3, "Principais Conceitos", "Pipeline multiestágio: pré-processamento e filtragem de ingredientes incompatíveis, agrupamento/normalização de perfil e ranqueamento híbrido para montagem de rotinas sequenciais seguras e explicáveis.")
+    add_bullet_topic(anchor_sec3, "Metodologia Proposta", "Integração de dados de composição cosmética, atributos clínicos do usuário e regras de compatibilidade de princípios ativos com validação experimental em regimes de uso contínuo.")
+    add_bullet_topic(anchor_sec3, "Resultados e Contribuições", "Demonstração da superioridade de pipelines híbridos em múltiplos estágios sobre recomendadores puramente colaborativos ou baseados apenas em conteúdo, garantindo compatibilidade entre ativos da rotina.")
+    add_bullet_topic(anchor_sec3, "Limitações Observadas", "O estudo é focado no domínio dermatológico facial (skincare), sem abordar a morfologia tridimensional ou a taxonomia de curvaturas capilares (2A a 4C) nem inferência leve em borda via ONNX.")
+    add_bullet_topic(anchor_sec3, "Aderência ao Vila Cachos AI", "Fornece o análogo arquitetural direto para o pipeline multiestágio e para a camada de Explicabilidade (XAI) do Vila Cachos AI, que adapta o conceito de rotinas seguras para a tricologia de fios crespos e cacheados com visão computacional via YOLO.")
 
     # FICHAMENTO 6: MEISHVILI ET AL. (2024)
-    add_sec2_p("2.7.6 Fichamento 6 – Hairmony: Fair Hair Type and Texture Classification (MEISHVILI et al., 2024)", "h3")
-    add_bullet_topic(anchor_sec3, "Referência ABNT", "MEISHVILI, G. et al. Hairmony: Fair Hair Type and Texture Classification with Synthetic Data and Convolutional Networks. arXiv preprint arXiv:2410.11528, 2024. 14 p.")
+    add_sec2_p("2.7.6 Fichamento 6 – Hairmony: Fairness-Aware Hairstyle Classification (MEISHVILI et al., 2024)", "h3")
+    add_bullet_topic(anchor_sec3, "Referência ABNT", "MEISHVILI, Givi et al. Hairmony: Fairness-aware hairstyle classification. arXiv preprint arXiv:2410.11528, 2024.")
     add_bullet_topic(anchor_sec3, "Tipo de Publicação", "Artigo científico de ponta em Visão Computacional (arXiv / Computer Vision and Pattern Recognition).")
-    add_bullet_topic(anchor_sec3, "Tema Central", "Classificação equitativa e justa (Fairness) de tipos e texturas capilares via Redes Neurais Convolucionais treinadas com dados sintéticos volumétricos 3D.")
-    add_bullet_topic(anchor_sec3, "Objetivo da Obra", "Corrigir o viés algorítmico histórico que penalizava cabelos crespos e muito cacheados em classificadores comerciais devido à extrema sub-representação dessas classes em datasets públicos.")
-    add_bullet_topic(anchor_sec3, "Principais Conceitos", "Geração sintética volumétrica 3D, aumento sintético de dados (Synthetic Data Augmentation), aprendizado convolucional profundo e métricas de paridade demográfica e justiça algorítmica (Algorithmic Fairness).")
-    add_bullet_topic(anchor_sec3, "Metodologia Proposta", "Síntese de milhares de mechas sintéticas com variações fotorrealistas de curvatura, iluminação ambiente e textura superficial, combinadas com fine-tuning em amostras reais.")
-    add_bullet_topic(anchor_sec3, "Resultados e Contribuições", "Aumento da acurácia de classificação em cabelos Tipo 4 de 61% (baselines comerciais) para 89,4%, demonstrando a eficácia do aumento de dados para equilibrar classes minoritárias.")
-    add_bullet_topic(anchor_sec3, "Limitações Observadas", "Abordagem puramente voltada à classificação morfológica da imagem, sem integração com sistemas de recomendação de produtos, rotinas terapêuticas ou restrições de hosting em nuvem restrita.")
-    add_bullet_topic(anchor_sec3, "Aderência ao Vila Cachos AI", "Fundamenta a estratégia de Data Augmentation utilizada no treinamento do YOLOv8/11 do Vila Cachos AI, garantindo alta revocação (92,9%) em cabelos crespos (Tipo 4) e eliminando o viés de diagnóstico em salões independentes.")
+    add_bullet_topic(anchor_sec3, "Tema Central", "Classificação equitativa e justa (Fairness) de estilos e texturas capilares a partir de uma única imagem utilizando redes neurais profundas e dados sintéticos balanceados.")
+    add_bullet_topic(anchor_sec3, "Objetivo da Obra", "Corrigir o viés algorítmico histórico que penalizava cabelos crespos, cacheados e texturas complexas em classificadores comerciais devido à sub-representação em bases públicas.")
+    add_bullet_topic(anchor_sec3, "Principais Conceitos", "Taxonomia capilar estruturada em 18 atributos morfológicos, geração de datasets sintéticos balanceados para justiça algorítmica (Algorithmic Fairness) e aprendizado multitarefa auxiliar (Auxiliary Task Learning).")
+    add_bullet_topic(anchor_sec3, "Metodologia Proposta", "Treinamento de redes neurais profundas sobre conjuntos sintéticos fotorrealistas balanceados em conjunto com dados reais de avaliação e cabeçalhos auxiliares de atributos taxonômicos.")
+    add_bullet_topic(anchor_sec3, "Resultados e Contribuições", "Ganho expressivo de generalização e paridade em texturas crespas e cacheadas sub-representadas, comprovando a eficácia do balanceamento e aumento de dados.")
+    add_bullet_topic(anchor_sec3, "Limitações Observadas", "Abordagem puramente voltada à classificação visual de imagem em laboratório, sem integração com motores de recomendação de cosméticos ou restrições de nuvem gratuita (512 MB RAM).")
+    add_bullet_topic(anchor_sec3, "Aderência ao Vila Cachos AI", "Fundamenta a estratégia de Data Augmentation e balanceamento de classes utilizada no treinamento do YOLOv8/11 do Vila Cachos AI, garantindo alta revocação (92,9%) em cabelos crespos (Tipo 4) e mitigando vieses em atendimento real.")
 
     # FICHAMENTO 7: HE ET AL. (2024)
-    add_sec2_p("2.7.7 Fichamento 7 – PERM: Global Structure and Local Curl Patterns (HE et al., 2024)", "h3")
-    add_bullet_topic(anchor_sec3, "Referência ABNT", "HE, Y. et al. PERM: Separating Global Structure and Local Curl Patterns for Realistic Hair Geometry Modeling. arXiv preprint arXiv:2407.19451, 2024. 16 p.")
-    add_bullet_topic(anchor_sec3, "Tipo de Publicação", "Artigo científico em repositório de ponta de Computação Gráfica e Geometria Computacional (arXiv).")
-    add_bullet_topic(anchor_sec3, "Tema Central", "Modelagem geométrica fotorrealista de mechas capilares através da separação entre estrutura global e padrões locais de curvatura.")
-    add_bullet_topic(anchor_sec3, "Objetivo da Obra", "Desacoplar a trajetória macroscópica da mecha (orientação da cabeça, gravidade) das componentes microscópicas de curvatura (frequência, amplitude do cacho e frizz).")
-    add_bullet_topic(anchor_sec3, "Principais Conceitos", "Decomposição multiescala de curvas 3D, Análise de Componentes Principais (PCA) geométrica, e quantificação do frizz como desvio estocástico de alta frequência ao longo da trajetória média do cacho.")
-    add_bullet_topic(anchor_sec3, "Metodologia Proposta", "Filtragem espacial em representações curvas de fios para extrair parâmetros invariantes à pose, permitindo modelar curvaturas 3A a 4C com fidelidade matemática.")
-    add_bullet_topic(anchor_sec3, "Resultados e Contribuições", "Comprovação de que a curvatura do cabelo e o frizz operam em bandas de frequência espacial distintas, tornando viável estimar ambas as variáveis de maneira desacoplada.")
-    add_bullet_topic(anchor_sec3, "Limitações Observadas", "Elevado custo computacional de renderização geométrica por mecha, inviável para processamento em tempo real em dispositivos móveis sem GPU dedicada.")
-    add_bullet_topic(anchor_sec3, "Aderência ao Vila Cachos AI", "Fornece a base conceitual para o extrator do Vila Cachos AI, que desacopla a predição da curvatura morfológica global (classe 2, 3 ou 4 via YOLO) da estimativa da densidade de frizz local, sintetizando um vetor clínico de 8 atributos para o motor de recomendação.")
+    add_sec2_p("2.7.7 Fichamento 7 – PERM: Parametric Representation for 3D Hair Modeling (HE et al., 2024)", "h3")
+    add_bullet_topic(anchor_sec3, "Referência ABNT", "HE, Chengan et al. Perm: A Parametric Representation for Multi-Style 3D Hair Modeling. arXiv preprint arXiv:2407.19451, 2024.")
+    add_bullet_topic(anchor_sec3, "Tipo de Publicação", "Artigo científico em repositório internacional de ponta de Computação Gráfica e Visão Computacional (arXiv).")
+    add_bullet_topic(anchor_sec3, "Tema Central", "Representação paramétrica para modelagem geométrica multiestilo de cabelos por meio da separação entre estrutura global e padrões locais de curvatura.")
+    add_bullet_topic(anchor_sec3, "Objetivo da Obra", "Desacoplar os parâmetros de estrutura global do cabelo (caimento, volume geral e fluxo via guide strands) das componentes locais de alta frequência (ondulação, espirais e frizz).")
+    add_bullet_topic(anchor_sec3, "Principais Conceitos", "Decomposição em baixa frequência (estrutura global) e alta frequência (padrões residuais locais de cacho) usando Análise de Componentes Principais (PCA) aplicada ao domínio geométrico de fios.")
+    add_bullet_topic(anchor_sec3, "Metodologia Proposta", "Representação paramétrica desacoplada por vetores independentes para estrutura macro e detalhamento de curvatura micro, aplicável a reconstrução a partir de imagem única e edição de estilos.")
+    add_bullet_topic(anchor_sec3, "Resultados e Contribuições", "Demonstração analítica de que o padrão macroscópico de curvatura e os desvios locais de alta frequência podem ser representados e estimados em escalas distintas com fidelidade.")
+    add_bullet_topic(anchor_sec3, "Limitações Observadas", "Modelo orientado à reconstrução geométrica 3D e computação gráfica, com elevado custo computacional inviável para inferência síncrona web sem GPU dedicada.")
+    add_bullet_topic(anchor_sec3, "Aderência ao Vila Cachos AI", "Fornece a base conceitual para o extrator do Vila Cachos AI, que separa a predição da curvatura morfológica global (classe 2, 3 ou 4 via YOLO) da estimativa do grau de frizz local, sintetizando um vetor clínico leve de 8 atributos para o K-Means.")
 
     # =========================================================================
     # 3. ATUALIZAR METODOLOGIA (SEÇÃO 3)
@@ -491,6 +525,67 @@ def build_document(page_map=None):
                 "A superação de tais desafios durante o TCC 2 consolidará a solução como uma contribuição científica e tecnológica de referência na intersecção entre Inteligência Artificial Aplicada e Engenharia de Software."
             )
             break
+
+    # =========================================================================
+    # 5.5 ATUALIZAR REFERÊNCIAS BIBLIOGRÁFICAS (ABNT NBR 6023 - 100% CITADAS)
+    # =========================================================================
+    print("  -> Atualizando Referências Bibliográficas ABNT (17 obras verificadas e citadas)...")
+    ref_idx_body = None
+    anexo_idx_body = None
+    for idx, p in enumerate(doc.paragraphs):
+        if "..." in p.text:
+            continue
+        if p.text.strip() == "REFERÊNCIAS":
+            ref_idx_body = idx
+        elif p.text.startswith("ANEXO 1") and "\t" not in p.text:
+            anexo_idx_body = idx
+            break
+
+    if ref_idx_body is not None and anexo_idx_body is not None:
+        # Limpar referências antigas entre REFERÊNCIAS e ANEXO 1
+        for k in range(anexo_idx_body - 1, ref_idx_body, -1):
+            p_old = doc.paragraphs[k]
+            p_old._p.getparent().remove(p_old._p)
+
+        # Reinserir âncora atualizada do Anexo 1
+        p_anexo_anchor = None
+        for p in doc.paragraphs:
+            if p.text.strip().startswith("ANEXO 1") and "\t" not in p.text:
+                p_anexo_anchor = p
+                break
+
+        referencias_verificadas = [
+            ("AGGARWAL, Charu C.", " Recommender Systems: The Textbook. 1. ed. Cham: Springer International Publishing, 2016."),
+            ("BURKE, Robin.", " Knowledge-Based Recommender Systems. In: DRAKE, Miriam A. (org.). Encyclopedia of Library and Information Sciences. 3. ed. Boca Raton: CRC Press, 2010. v. 1, p. 1-11."),
+            ("FELFERNIG, Alexander et al.", " Knowledge-based recommender systems. In: RICCI, Francesco; ROKACH, Lior; SHAPIRA, Bracha (org.). Recommender Systems Handbook. 2. ed. Boston: Springer, 2015. cap. 8, p. 251-290."),
+            ("HALOHO, Desy Natasha; LIAO, Yu-Chieh.", " Three-Stage Hybrid Recommendation System for Personalized Skincare Products and Routines. In: MACHINE Learning and Soft Computing. Singapore: Springer Nature, 2027 [e-pub 2026]. (Communications in Computer and Information Science). p. 427-439. DOI: 10.1007/978-981-92-1546-1_35."),
+            ("HE, Chengan et al.", " Perm: A Parametric Representation for Multi-Style 3D Hair Modeling. arXiv preprint arXiv:2407.19451, 2024."),
+            ("INSTITUTO FEDERAL DO MARANHÃO (IFMA).", " Resolução nº 088/2022. Aprova o Regulamento do Trabalho de Conclusão de Curso (TCC) dos Cursos de Graduação do IFMA. São Luís: Conselho Superior do IFMA, 2022."),
+            ("KAUFMAN, Leonard; ROUSSEEUW, Peter J.", " Finding Groups in Data: An Introduction to Cluster Analysis. New York: John Wiley & Sons, 1990."),
+            ("KAVYA-SREE.", " Hair-Type-Classifier: Deep Learning for Hair Texture Identification using ResNet18. Repositório GitHub, 2023. Disponível em: <https://github.com/Kavya-sree/Hair-Type-Classifier>. Acesso em: 4 nov. 2026."),
+            ("MARTIN, Donne.", " The System Design Primer: Learn How to Design Large-scale Systems. GitHub Repository, 2024. Disponível em: <https://github.com/donnemartin/system-design-primer>. Acesso em: 4 nov. 2026."),
+            ("MEIRELES, Márcia Silva et al.", " Inteligência Artificial Aplicada à Área da Tricologia. Revista Estética em Movimento, Belo Horizonte, Universidade FUMEC, v. 4, n. 2, 2026."),
+            ("MEISHVILI, Givi et al.", " Hairmony: Fairness-aware hairstyle classification. arXiv preprint arXiv:2410.11528, 2024."),
+            ("PRESSMAN, Roger S.; MAXIM, Bruce R.", " Engenharia de Software: Uma Abordagem Profissional. 9. ed. Porto Alegre: AMGH, 2021."),
+            ("RUSSELL, Stuart J.; NORVIG, Peter.", " Inteligência Artificial: Uma Abordagem Moderna. 4. ed. Rio de Janeiro: GEN LTC, 2022."),
+            ("SOMMERVILLE, Ian.", " Engenharia de Software. 10. ed. São Paulo: Pearson Education do Brasil, 2019."),
+            ("TAN, Pang-Ning; STEINBACH, Michael; KUMAR, Vipin.", " Introdução ao Data Mining - Mineração de Dados. 2. ed. Rio de Janeiro: Ciência Moderna, 2019."),
+            ("ULTRALYTICS.", " YOLOv8 and YOLO11: Real-Time Object Detection and Image Classification Documentation. Ultralytics Inc., 2024. Disponível em: <https://docs.ultralytics.com>. Acesso em: 4 nov. 2026."),
+            ("WALKER, Andre.", " Andre Talks Hair. 1. ed. New York: Simon & Schuster, 1997.")
+        ]
+
+        if p_anexo_anchor is not None:
+            for author, work in referencias_verificadas:
+                new_p = p_anexo_anchor.insert_paragraph_before()
+                new_p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                new_p.paragraph_format.line_spacing = 1.0
+                new_p.paragraph_format.space_after = Pt(6)
+                new_p.paragraph_format.space_before = Pt(0)
+                new_p.paragraph_format.first_line_indent = Pt(0)
+                r_auth = new_p.add_run(author)
+                set_run_font(r_auth, "Times New Roman", 12, bold=True)
+                r_work = new_p.add_run(work)
+                set_run_font(r_work, "Times New Roman", 12, bold=False)
 
     # =========================================================================
     # 6. ATUALIZAR SUMÁRIO FORMAL ABNT NBR 6027 COM TAB LEADER

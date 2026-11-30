@@ -420,7 +420,8 @@ def build_document(page_map=None):
         add_sec3_p("3.3.2 Validação Métrica dos Agrupamentos Tricológicos (Silhouette Score e RNF-12)", "h3")
         add_sec3_p(
             "Em complementação à validação do módulo de visão computacional, o motor de recomendação não-supervisionado "
-            "foi submetido à calibração estatística formal sobre a base histórica de 1.084 atendimentos enriquecidos com feedbacks "
+            "foi submetido à calibração estatística formal sobre a base histórica consolidada de 1.084 atendimentos — composta pelos "
+            "1.000 perfis gerados com causalidade probabilística descritos na Seção 3.2 somados a 84 atendimentos e feedbacks "
             "clínicos reais do salão Vila Cachos. Cada perfil foi mapeado em um espaço euclidiano normalizado de 8 dimensões clínicas: "
             "(1) curvatura morfológica, (2) nível de ressecamento, (3) nível de porosidade, (4) densidade de frizz, (5) sensibilidade do couro cabeludo, "
             "(6) histórico de processos químicos, (7) espessura do fio e (8) preferência de textura do produto."
@@ -586,6 +587,65 @@ def build_document(page_map=None):
                 set_run_font(r_auth, "Times New Roman", 12, bold=True)
                 r_work = new_p.add_run(work)
                 set_run_font(r_work, "Times New Roman", 12, bold=False)
+
+    # =========================================================================
+    # 5.7 ATUALIZAR ANEXO 1 COM AS 3 ASSINATURAS (DISCENTE + ORIENTADORES)
+    # =========================================================================
+    anexo_start_idx = None
+    for idx, p in enumerate(doc.paragraphs):
+        if p.text.strip().startswith("ANEXO 1") and "\t" not in p.text:
+            anexo_start_idx = idx
+            break
+
+    if anexo_start_idx is not None:
+        for k in range(len(doc.paragraphs) - 1, anexo_start_idx, -1):
+            p_old = doc.paragraphs[k]
+            p_old._p.getparent().remove(p_old._p)
+
+        p_anx_hdr = doc.paragraphs[anexo_start_idx]
+        p_anx_hdr.text = ""
+        format_heading_paragraph(p_anx_hdr, "ANEXO 1: FICHA DE ACEITE DE ORIENTAÇÃO DE TCC", space_before=0, space_after=14)
+        p_anx_hdr.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_anx_hdr.paragraph_format.page_break_before = True
+
+        p_decl = doc.add_paragraph()
+        format_body_paragraph(
+            p_decl,
+            "Declaramos para os devidos fins de registro acadêmico junto à Coordenação do Curso de "
+            "Bacharelado em Sistemas de Informação do Instituto Federal de Educação, Ciência e Tecnologia "
+            "do Maranhão (IFMA) - Campus São Luís Monte Castelo, que aceitamos a orientação acadêmica do "
+            "discente MARCOS VINÍCIUS no desenvolvimento do Trabalho de Conclusão de Curso intitulado:\n"
+            "\"VILA CACHOS AI: SISTEMA HÍBRIDO DE RECOMENDAÇÃO CAPILAR COM APRENDIZADO NÃO SUPERVISIONADO "
+            "E INFERÊNCIA BAYESIANA: Um Web App de Diagnóstico Integrado para o Salão Vila Cachos\".",
+            space_after=16
+        )
+
+        p_dt = doc.add_paragraph()
+        p_dt.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_dt.paragraph_format.space_before = Pt(6)
+        p_dt.paragraph_format.space_after = Pt(24)
+        p_dt.paragraph_format.first_line_indent = Pt(0)
+        r_dt = p_dt.add_run("São Luís - MA, ____ de ___________________ de 2026.")
+        set_run_font(r_dt, "Times New Roman", 12, bold=False)
+
+        assinaturas = [
+            ("Marcos Vinícius", "Discente — Bacharelado em Sistemas de Informação (IFMA)"),
+            ("Prof. Me. Alex Martins Pereira", "Orientador (IFMA)"),
+            ("Profa. Me. Eveline de Jesus Viana Silva", "Coorientadora (IFMA)")
+        ]
+        for nome, papel in assinaturas:
+            p_sig = doc.add_paragraph()
+            p_sig.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p_sig.paragraph_format.line_spacing = 1.15
+            p_sig.paragraph_format.space_before = Pt(18)
+            p_sig.paragraph_format.space_after = Pt(10)
+            p_sig.paragraph_format.first_line_indent = Pt(0)
+            r_line = p_sig.add_run("____________________________________________________\n")
+            set_run_font(r_line, "Times New Roman", 12, bold=False)
+            r_name = p_sig.add_run(f"{nome}\n")
+            set_run_font(r_name, "Times New Roman", 12, bold=True)
+            r_role = p_sig.add_run(papel)
+            set_run_font(r_role, "Times New Roman", 11, italic=True)
 
     # =========================================================================
     # 6. ATUALIZAR SUMÁRIO FORMAL ABNT NBR 6027 COM TAB LEADER
@@ -775,7 +835,88 @@ def calibrate_and_build():
     print(f"  Arquivo DOCX: {TARGET_DOCX} ({os.path.getsize(TARGET_DOCX)} bytes)")
     print(f"  Arquivo PDF (Sem Compactação): {TARGET_PDF} ({os.path.getsize(TARGET_PDF)} bytes)")
     print(f"  Total de páginas: {len(final_reader.pages)}")
+
+    # 5. Gerar Ficha de Aceite avulsa de 1 página para assinatura separada (Gov.br / impressão)
+    build_standalone_ficha_aceite()
     return True
+
+def build_standalone_ficha_aceite():
+    print("\nGerando Ficha de Aceite avulsa (1 página)...")
+    ficha_docx = os.path.join(DOCS_DIR, "Ficha_Aceite_Orientacao_TCC_MarcosVinicius.docx")
+    ficha_pdf = os.path.join(DOCS_DIR, "Ficha_Aceite_Orientacao_TCC_MarcosVinicius.pdf")
+
+    doc_f = docx.Document()
+    sec = doc_f.sections[0]
+    sec.page_width = Cm(21.0)
+    sec.page_height = Cm(29.7)
+    sec.top_margin = Cm(3.0)
+    sec.left_margin = Cm(3.0)
+    sec.bottom_margin = Cm(2.0)
+    sec.right_margin = Cm(2.0)
+
+    inst_lines = [
+        "INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO MARANHÃO",
+        "CAMPUS SÃO LUÍS - MONTE CASTELO",
+        "DEPARTAMENTO DE COMPUTAÇÃO",
+        "CURSO DE BACHARELADO EM SISTEMAS DE INFORMAÇÃO"
+    ]
+    for line in inst_lines:
+        p = doc_f.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.line_spacing = 1.15
+        r = p.add_run(line)
+        set_run_font(r, "Times New Roman", 11, bold=True)
+
+    p_tit = doc_f.add_paragraph()
+    p_tit.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_tit.paragraph_format.space_before = Pt(24)
+    p_tit.paragraph_format.space_after = Pt(18)
+    r_tit = p_tit.add_run("FICHA DE ACEITE DE ORIENTAÇÃO DE TRABALHO DE CONCLUSÃO DE CURSO (TCC)")
+    set_run_font(r_tit, "Times New Roman", 12, bold=True)
+
+    p_body = doc_f.add_paragraph()
+    format_body_paragraph(
+        p_body,
+        "Declaramos para os devidos fins de registro acadêmico junto à Coordenação do Curso de "
+        "Bacharelado em Sistemas de Informação do Instituto Federal de Educação, Ciência e Tecnologia "
+        "do Maranhão (IFMA) - Campus São Luís Monte Castelo, que aceitamos a orientação acadêmica do "
+        "discente MARCOS VINÍCIUS no desenvolvimento do Trabalho de Conclusão de Curso intitulado:\n"
+        "\"VILA CACHOS AI: SISTEMA HÍBRIDO DE RECOMENDAÇÃO CAPILAR COM APRENDIZADO NÃO SUPERVISIONADO "
+        "E INFERÊNCIA BAYESIANA: Um Web App de Diagnóstico Integrado para o Salão Vila Cachos\".",
+        space_after=18
+    )
+
+    p_dt = doc_f.add_paragraph()
+    p_dt.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_dt.paragraph_format.space_before = Pt(8)
+    p_dt.paragraph_format.space_after = Pt(28)
+    r_dt = p_dt.add_run("São Luís - MA, ____ de ___________________ de 2026.")
+    set_run_font(r_dt, "Times New Roman", 12, bold=False)
+
+    assinaturas = [
+        ("Marcos Vinícius", "Discente — Bacharelado em Sistemas de Informação (IFMA)"),
+        ("Prof. Me. Alex Martins Pereira", "Orientador (IFMA)"),
+        ("Profa. Me. Eveline de Jesus Viana Silva", "Coorientadora (IFMA)")
+    ]
+    for nome, papel in assinaturas:
+        p_sig = doc_f.add_paragraph()
+        p_sig.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_sig.paragraph_format.line_spacing = 1.15
+        p_sig.paragraph_format.space_before = Pt(20)
+        p_sig.paragraph_format.space_after = Pt(10)
+        r_line = p_sig.add_run("____________________________________________________\n")
+        set_run_font(r_line, "Times New Roman", 12, bold=False)
+        r_name = p_sig.add_run(f"{nome}\n")
+        set_run_font(r_name, "Times New Roman", 12, bold=True)
+        r_role = p_sig.add_run(papel)
+        set_run_font(r_role, "Times New Roman", 11, italic=True)
+
+    doc_f.save(ficha_docx)
+    convert_docx_to_pdf(ficha_docx, DOCS_DIR)
+    ficha_reader = pypdf.PdfReader(ficha_pdf)
+    print(f"  Ficha Avulsa PDF: {ficha_pdf} ({len(ficha_reader.pages)} página(s), {os.path.getsize(ficha_pdf)} bytes)")
 
 if __name__ == "__main__":
     calibrate_and_build()

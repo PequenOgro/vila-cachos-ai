@@ -82,18 +82,18 @@ def create_presentation():
 
     blank_layout = prs.slide_layouts[10] if len(prs.slide_layouts) > 10 else prs.slide_layouts[6]
 
-    def add_header(slide, title_text, category="TCC I • SEMINÁRIO 2 (10 MIN)", time_tag=""):
+    def add_header(slide, title_text, category="TCC I • SEMINÁRIO 2", time_tag=""):
         # Top Logo
         if os.path.exists(logo_temp_path):
             slide.shapes.add_picture(logo_temp_path, Inches(6.8), Inches(0.35), Inches(2.7), Inches(0.42))
         
-        # Category tag + Time tag
+        # Category tag (limpo, sem selo de tempo visual nos slides)
         cat_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.32), Inches(5.5), Inches(0.3))
         tf_cat = cat_box.text_frame
         tf_cat.word_wrap = True
         tf_cat.margin_left = tf_cat.margin_right = tf_cat.margin_top = tf_cat.margin_bottom = 0
         p_cat = tf_cat.paragraphs[0]
-        p_cat.text = category.upper() + (f"  |  ⏱️ {time_tag}" if time_tag else "")
+        p_cat.text = category.upper()
         p_cat.font.name = "Open Sans"
         p_cat.font.size = Pt(9.5)
         p_cat.font.bold = True

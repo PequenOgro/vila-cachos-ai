@@ -63,6 +63,7 @@ runs/
 scratch/
 .playwright-mcp/
 *.png
+!faculdade_ifma/analise_e_projeto_sistemas_2/avaliacao_2/screenshots/*.png
 
 # IDE & OS
 .vscode/

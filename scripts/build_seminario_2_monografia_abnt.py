@@ -620,32 +620,42 @@ def build_document(page_map=None):
             space_after=16
         )
 
-        p_dt = doc.add_paragraph()
-        p_dt.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p_dt.paragraph_format.space_before = Pt(6)
-        p_dt.paragraph_format.space_after = Pt(24)
-        p_dt.paragraph_format.first_line_indent = Pt(0)
-        r_dt = p_dt.add_run("São Luís - MA, ____ de ___________________ de 2026.")
-        set_run_font(r_dt, "Times New Roman", 12, bold=False)
+        signed_sig_img = os.path.join(DOCS_DIR, "fig_ficha_aceite_assinada.png")
+        if os.path.exists(signed_sig_img):
+            p_sig_img = doc.add_paragraph()
+            p_sig_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p_sig_img.paragraph_format.space_before = Pt(12)
+            p_sig_img.paragraph_format.space_after = Pt(0)
+            p_sig_img.paragraph_format.first_line_indent = Pt(0)
+            run_sig = p_sig_img.add_run()
+            run_sig.add_picture(signed_sig_img, width=Cm(15.2))
+        else:
+            p_dt = doc.add_paragraph()
+            p_dt.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p_dt.paragraph_format.space_before = Pt(6)
+            p_dt.paragraph_format.space_after = Pt(24)
+            p_dt.paragraph_format.first_line_indent = Pt(0)
+            r_dt = p_dt.add_run("São Luís - MA, ____ de ___________________ de 2026.")
+            set_run_font(r_dt, "Times New Roman", 12, bold=False)
 
-        assinaturas = [
-            ("Marcos Vinícius", "Discente — Bacharelado em Sistemas de Informação (IFMA)"),
-            ("Prof. Me. Alex Martins Pereira", "Orientador (IFMA)"),
-            ("Profa. Me. Eveline de Jesus Viana Silva", "Coorientadora (IFMA)")
-        ]
-        for nome, papel in assinaturas:
-            p_sig = doc.add_paragraph()
-            p_sig.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p_sig.paragraph_format.line_spacing = 1.15
-            p_sig.paragraph_format.space_before = Pt(18)
-            p_sig.paragraph_format.space_after = Pt(10)
-            p_sig.paragraph_format.first_line_indent = Pt(0)
-            r_line = p_sig.add_run("____________________________________________________\n")
-            set_run_font(r_line, "Times New Roman", 12, bold=False)
-            r_name = p_sig.add_run(f"{nome}\n")
-            set_run_font(r_name, "Times New Roman", 12, bold=True)
-            r_role = p_sig.add_run(papel)
-            set_run_font(r_role, "Times New Roman", 11, italic=True)
+            assinaturas = [
+                ("Marcos Vinícius", "Discente — Bacharelado em Sistemas de Informação (IFMA)"),
+                ("Prof. Me. Alex Martins Pereira", "Orientador (IFMA)"),
+                ("Profa. Me. Eveline de Jesus Viana Silva", "Coorientadora (IFMA)")
+            ]
+            for nome, papel in assinaturas:
+                p_sig = doc.add_paragraph()
+                p_sig.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p_sig.paragraph_format.line_spacing = 1.15
+                p_sig.paragraph_format.space_before = Pt(18)
+                p_sig.paragraph_format.space_after = Pt(10)
+                p_sig.paragraph_format.first_line_indent = Pt(0)
+                r_line = p_sig.add_run("____________________________________________________\n")
+                set_run_font(r_line, "Times New Roman", 12, bold=False)
+                r_name = p_sig.add_run(f"{nome}\n")
+                set_run_font(r_name, "Times New Roman", 12, bold=True)
+                r_role = p_sig.add_run(papel)
+                set_run_font(r_role, "Times New Roman", 11, italic=True)
 
     # =========================================================================
     # 6. ATUALIZAR SUMÁRIO FORMAL ABNT NBR 6027 COM TAB LEADER
@@ -841,9 +851,20 @@ def calibrate_and_build():
     return True
 
 def build_standalone_ficha_aceite():
-    print("\nGerando Ficha de Aceite avulsa (1 página)...")
     ficha_docx = os.path.join(DOCS_DIR, "Ficha_Aceite_Orientacao_TCC_MarcosVinicius.docx")
     ficha_pdf = os.path.join(DOCS_DIR, "Ficha_Aceite_Orientacao_TCC_MarcosVinicius.pdf")
+
+    if os.path.exists(ficha_pdf):
+        try:
+            r_chk = pypdf.PdfReader(ficha_pdf)
+            annots = r_chk.pages[0].get("/Annots", [])
+            if any(a.get_object().get("/FT") == "/Sig" for a in annots):
+                print(f"\nPreservando Ficha de Aceite assinada via Gov.br intacta: {ficha_pdf}")
+                return
+        except Exception:
+            pass
+
+    print("\nGerando Ficha de Aceite avulsa (1 página)...")
 
     doc_f = docx.Document()
     sec = doc_f.sections[0]
